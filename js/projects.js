@@ -25,12 +25,36 @@ async function loadProducts() {
   const data = await fetchProducts();
 
   if (!data) {
-    console.error("Failed to load products:");
-    grid.classList.remove("loading");
-    grid.classList.add("error");
-    grid.textContent = "Could not load products right now.";
-    return;
-  }
+  console.error("Failed to load products");
+  grid.classList.remove("loading");
+  grid.classList.add("error");
+
+  grid.innerHTML = `
+    <div class="products-error">
+      <div class="products-error-icon" aria-hidden="true">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 9v4"/>
+          <path d="M12 17h.01"/>
+          <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+        </svg>
+      </div>
+      <p class="products-error-title">Couldn’t load products</p>
+      <p class="products-error-desc">Something went wrong while fetching the list. Please try again.</p>
+      <button type="button" class="btn btn-secondary" id="retryProducts">
+        Try again
+      </button>
+    </div>
+  `;
+
+  document.getElementById("retryProducts")?.addEventListener("click", () => {
+    grid.classList.remove("error");
+    grid.classList.add("loading");
+    grid.textContent = "Loading products…";
+    loadProducts();
+  });
+
+  return;
+}
 
   grid.classList.remove("loading");
   grid.innerHTML = data
