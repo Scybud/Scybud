@@ -3,6 +3,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://scybud.com/</loc></url>
   <url><loc>https://scybud.com/projects</loc></url>
+  <url><loc>https://scybud.com/about</loc></url>
   <url><loc>https://scybud.com/articles/</loc></url>
   <url><loc>https://scybud.com/articles/how-to-take-better-notes.html</loc></url>
   <url><loc>https://scybud.com/articles/how-to-manage-your-time.html</loc></url>
@@ -12,4 +13,7 @@
   <url><loc>https://scybud.com/articles/learning-by-building.html</loc></url>
   <url><loc>https://scybud.com/articles/internship-reflection.html</loc></url>
   <url><loc>https://scybud.com/scyflix</loc></url>
+  <url><loc>https://scybud.com/legal/privacy</loc></url>
+  <url><loc>https://scybud.com/legal/terms</loc></url>
+  <url><loc>https://scybud.com/legal/imprint</loc></url>
 </urlset>
