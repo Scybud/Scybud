@@ -219,6 +219,22 @@ footer {
   justify-content: center;
   gap: var(--space-md);
   flex-wrap: wrap;
+  margin-top: var(--space-lg);
+}
+@media (max-width: 1000px) {
+  footer {
+      padding-bottom: calc(var(--space-xl) * 2);
+
+  }
+}
+footer a {
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+footer a:hover {
+  color: var(--text-primary);
 }
 .cookie-settings-link {
   background: none;
