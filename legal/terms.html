@@ -22,13 +22,27 @@
     <link rel="stylesheet" href="https://ui.scybud.com/css/variables.css" />
     <link rel="stylesheet" href="https://ui.scybud.com/css/typography.css" />
 
-    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/base.css" />
+
     <style>
-    
-      a:hover {
+      /* Page layout only. Colours, spacing, radius and type come from Scybud UI. */
+      :root {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--bg-primary);
+        line-height: 1.65;
+      }
+      main a:hover {
         text-decoration: underline;
       }
-   
       main {
         max-width: 1080px;
         margin: 0 auto;
@@ -221,7 +235,7 @@
     </header>
     <main>
       <h1>Terms of Service</h1>
-      <p class="updated">Last updated: 22 December 2026</p>
+      <p class="updated">Last updated: 26 December 2026</p>
       <p>
         These terms cover scybud.com and the Scybud products listed below. Using
         a product means these terms and the section for that product apply to
@@ -243,12 +257,44 @@
       </p>
       <h2>Who may use our products</h2>
       <p>
-        You may use our products only if you can legally agree to these terms in
-        your country, or a parent or guardian agrees for you where the law
-        requires it. Students may use ScanHue as described in its section. If
-        you use a product for a company or team, you confirm that you may agree
-        to these terms for them. You must follow the laws that apply to you,
-        including copyright and privacy law, when you use our products.
+        Some Scybud products can be used by children and students, so the age
+        rules differ by product. No Scybud product is directed at children under
+        13. Children under 13 may not create an account, upload images to
+        ScanHue, join a waitlist, or buy anything. With a parent or guardian, a
+        child under 13 may read ScyLearn and Scybud UI, use TryTasty, use DakAt
+        locally in the browser, and use InkHue locally on the device without an
+        account or cloud backup.
+      </p>
+      <p>
+        From 13 to 15, LogHue, InkHue with an account and cloud backup, ScanHue,
+        ScyLearn and DakAt may be used only with the consent of a parent or
+        guardian, who agrees to these terms for the user where the law requires
+        it. CanvArt accounts are for users aged 16 and over, with guardian
+        consent for users under 18. Profiles of users under 18 are private by
+        default, and we may limit public features for them. From 16, a user may
+        give data consent themselves, but any account for a user under 18 still
+        needs guardian consent to the account terms, including CanvArt. Paid
+        plans for users under 18 need guardian consent or an adult who pays.
+        PropDek and studio work are for users aged 18 and over. ZeFeed and
+        ScySearch are not directed at children, and users under 16 should use
+        them only with parent or guardian supervision. We may filter, label or
+        remove linked or indexed content that is not suitable for younger users.
+      </p>
+      <p>
+        If you use a product for a company or team, you confirm that you may
+        agree to these terms for them. You must follow the laws that apply to
+        you, including copyright and privacy law, when you use our products. We
+        may close an account that was created against these age rules.
+      </p>
+      <p>
+        Before an account is created, an image is uploaded to ScanHue, a
+        waitlist is joined, a form is sent, or the chatbot is used, we ask for
+        an age band, not a date of birth. For a user aged 13 to 15, a parent or
+        guardian must confirm consent by email before the account or feature is
+        activated. We store the age band, the guardian email address used for
+        confirmation, the time of consent and the version of the text consented
+        to, so we can show that consent was given. If an age band was given
+        falsely, we may close the account and delete the data.
       </p>
       <h2>Accounts</h2>
       <p>
@@ -334,10 +380,13 @@
         apply, billing period and what a plan includes are shown before you buy.
         Subscriptions renew automatically unless you cancel before the renewal
         date, and cancelling stops the next renewal while access continues until
-        the end of the paid period. Payments are handled by Stripe. We may
-        change prices for future periods and will give reasonable notice before
-        a price change affects your renewal, so you can cancel if you do not
-        agree.
+        the end of the paid period. Payments are handled by Stripe. A user under
+        18 may only buy a paid plan or credits with guardian consent or with an
+        adult paying for them. Upgrade information shown to a user under 18 is
+        for the guardian or adult payer, and is not a direct invitation to the
+        child to buy. We may change prices for future periods and will give
+        reasonable notice before a price change affects your renewal, so you can
+        cancel if you do not agree.
       </p>
       <p>
         Payments are generally not refundable except where the law requires it.
@@ -360,8 +409,16 @@
         anyone with the link. ScanHue results come from automated text
         recognition and can contain errors, so check important text before you
         rely on it. Do not upload images you have no right to process, and avoid
-        sensitive documents unless you really need to. Students may use ScanHue,
-        with parent or guardian knowledge where the law requires it.
+        sensitive documents unless you really need to. Students aged 13 to 15
+        may use LogHue, InkHue and ScanHue only with the consent of a parent or
+        guardian. Children under 13 may not create a LogHue account or upload
+        images to ScanHue, but may use InkHue locally without an account with a
+        parent or guardian. Questions about LogHue go to
+        <a href="mailto:support@loghue.com">support@loghue.com</a>. Questions
+        about ScanHue go to
+        <a href="mailto:scanhue@loghue.com">scanhue@loghue.com</a>. Questions
+        about InkHue go to
+        <a href="mailto:inkhue@loghue.com">inkhue@loghue.com</a>.
       </p>
       <h3 id="canvart">CanvArt</h3>
       <p>
@@ -369,14 +426,20 @@
         resize and show it in feeds, collections and your profile. Public
         profiles and artwork are visible to everyone. We may remove artwork or
         accounts that break these terms, including after a report from another
-        user, and you may ask for a review as described above.
+        user, and you may ask for a review as described above. CanvArt accounts
+        are for users aged 16 and over, with guardian consent for users under
+        18. Profiles of users under 18 are private by default, and we may limit
+        public features for them. Questions about CanvArt go to
+        <a href="mailto:canvart@scybud.com">canvart@scybud.com</a>.
       </p>
       <h3 id="propdek">PropDek</h3>
       <p>
         You are responsible for the client and property records you store and
         for having the right to process your clients data. Keep your own copies
         of important records. PropDek has no paid plan yet, and features may
-        change while it is not officially released.
+        change while it is not officially released. PropDek is for users aged 18
+        and over. Questions about PropDek go to
+        <a href="mailto:support@scybud.com">support@scybud.com</a>.
       </p>
       <h3 id="trytasty">TryTasty</h3>
       <p>
@@ -384,20 +447,29 @@
         content for commercial use. Some links are affiliate or partner links
         and may earn us a commission. Cooking results can vary, and you are
         responsible for checking ingredients for allergies and dietary needs.
+        Questions about TryTasty go to
+        <a href="mailto:trytasty@scybud.com">trytasty@scybud.com</a>.
       </p>
       <h3 id="dakat">DakAt</h3>
       <p>
         The extension changes how websites look in your browser and stores its
         settings in your browser. Some sites may not display perfectly. It is
         provided as it is, and you can remove it at any time. Browser store
-        rules also apply to installs and updates.
+        rules also apply to installs and updates. Questions about DakAt go to
+        <a href="mailto:dakat@scybud.com">dakat@scybud.com</a>.
       </p>
       <h3 id="zefeed">ZeFeed and ScySearch</h3>
       <p>
         Summaries and search results link to outside sources. The original
         publishers own their content, and we do not promise that summaries or
         results are complete or correct. ScySearch checks its indexed pages and
-        does not store search logs.
+        does not store search logs. ZeFeed and ScySearch are not directed at
+        children, and users under 16 should use them only with parent or
+        guardian supervision. We may filter, label or remove linked or indexed
+        content that is not suitable for younger users. Questions about ZeFeed
+        go to <a href="mailto:zefeed@scybud.com">zefeed@scybud.com</a>.
+        Questions about ScySearch go to
+        <a href="mailto:scysearch@scybud.com">scysearch@scybud.com</a>.
       </p>
       <h3 id="learn">ScyLearn and Scybud UI</h3>
       <p>
@@ -407,7 +479,9 @@
         where one is given. Published code lives at
         <a href="https://github.com/Scybud">github.com/Scybud</a>. Learning
         content is educational and is not professional advice for your specific
-        situation.
+        situation. Questions about ScyLearn go to
+        <a href="mailto:learn@scybud.com">learn@scybud.com</a>. Questions about
+        Scybud UI go to <a href="mailto:ui@scybud.com">ui@scybud.com</a>.
       </p>
       <h3 id="scyflix">Mini experiments and personal pages</h3>
       <p>

@@ -22,13 +22,28 @@
     <link rel="stylesheet" href="https://ui.scybud.com/css/variables.css" />
     <link rel="stylesheet" href="https://ui.scybud.com/css/typography.css" />
 
-    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/base.css" />
+
     <style>
-     
-      a:hover {
+      /* Page layout only. Colours, spacing, radius and type come from Scybud UI. */
+      :root {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--bg-primary);
+        line-height: 1.65;
+      }
+     main a:hover {
         text-decoration: underline;
       }
-     
+
       main {
         max-width: 1080px;
         margin: 0 auto;
@@ -221,7 +236,7 @@
     </header>
     <main>
       <h1>Privacy Policy</h1>
-      <p class="updated">Last updated: 22 December 2026</p>
+      <p class="updated">Last updated: 26 December 2026</p>
       <p>
         This policy covers scybud.com and the Scybud products listed below. Each
         product links here, and the section for that product explains what data
@@ -239,9 +254,9 @@
       </p>
       <p>
         Scybud, operated by Abdulroqib.
-        <mark class="todo"
-          >[POSTAL ADDRESS, copy from the LogHue impressum]</mark
-        >
+        <br />
+        <span>Heinrich-Plett-Allee 64, 28259 Bremen, Deutschland</span>
+        <br />
         Email: <a href="mailto:hello@scybud.com">hello@scybud.com</a>
       </p>
       <h2>What we process everywhere, and why</h2>
@@ -259,11 +274,12 @@
       <p>
         Where a Scybud product tracks usage, it uses Google Analytics, and
         analytics only runs after you accept it in the cookie banner on that
-        site. The legal basis is your consent. You can change or withdraw your
-        choice on that site at any time through the cookie settings, and
-        rejecting does not stop the product from working. Withdrawing consent
-        does not affect processing that already happened while consent was
-        given.
+        site, and for a user we know is under 16 it only runs with parent or
+        guardian consent. The legal basis is your consent. You can change or
+        withdraw your choice on that site at any time through the cookie
+        settings, and rejecting does not stop the product from working.
+        Withdrawing consent does not affect processing that already happened
+        while consent was given.
       </p>
       <p>
         Every Scybud product uses Formspree for contact, feedback and support
@@ -403,12 +419,48 @@
       </p>
       <h2>Children</h2>
       <p>
-        Our products are not aimed at young children. Students may use ScanHue
-        as described in its section. If you are under the age where you can
-        consent to data processing in your country, use our products only with
-        the knowledge of a parent or guardian. If we learn that a child has
-        given us personal data without the consent the law requires, we will
-        delete it.
+        Some Scybud products can be used by children and students, so the age
+        rules differ by product. No Scybud product is directed at children under
+        13. Children under 13 may not create an account, upload images to
+        ScanHue, join a waitlist, or send us personal data through a form or
+        email. With a parent or guardian, a child under 13 may read ScyLearn and
+        Scybud UI, use TryTasty, use DakAt locally in the browser, and use
+        InkHue locally on the device without an account or cloud backup.
+      </p>
+      <p>
+        From 13 to 15, LogHue, InkHue with an account and cloud backup, ScanHue,
+        ScyLearn and DakAt may be used only with the consent of a parent or
+        guardian. CanvArt accounts are for users aged 16 and over, with guardian
+        consent for users under 18. Profiles of users under 18 are private by
+        default, and we may limit public features for them. From 16, a user may
+        give data consent themselves, but any account for a user under 18 still
+        needs guardian consent to the account terms, including CanvArt. Paid
+        plans for users under 18 need guardian consent or an adult who pays.
+        PropDek is for users aged 18 and over. ZeFeed and ScySearch are not
+        directed at children, and users under 16 should use them only with
+        parent or guardian supervision.
+      </p>
+      <p>
+        Where consent is the legal basis, for example analytics, advertising
+        cookies, a waitlist or marketing email, a user under 16 cannot give that
+        consent alone in our products. A parent or guardian must give or
+        authorise it. We do not show personalised advertising to a user we know
+        is under 18. If we learn that a child has given us personal data without
+        the consent these rules and the law require, we will delete it and close
+        the account where one was created. A parent or guardian can contact us
+        at <a href="mailto:support@scybud.com">support@scybud.com</a>, or at
+        <a href="mailto:support@loghue.com">support@loghue.com</a> for LogHue,
+        InkHue and ScanHue.
+      </p>
+      <p>
+        Before an account is created, an image is uploaded to ScanHue, a
+        waitlist is joined, a form is sent, or the chatbot is used, we ask for
+        an age band, not a date of birth. For a user aged 13 to 15, a parent or
+        guardian must confirm consent by email before the account or feature is
+        activated. We store the age band, the guardian email address used for
+        confirmation, the time of consent and the version of the text consented
+        to, so we can show that consent was given. If an age band was given
+        falsely, we may close the account and delete the data.
       </p>
       <div class="contents">
         <p>Product sections</p>
@@ -444,7 +496,7 @@
         after you open the chat and agree. Payment card details are handled by
         Stripe and are not stored by us. You can ask us to export or delete your
         account data through the product where that feature exists, or by
-        writing to <a href="mailto:support@scybud.com">support@scybud.com</a>.
+        writing to <a href="mailto:support@loghue.com">support@loghue.com</a>.
       </p>
       <p>
         ScanHue extracts text from images you upload. The image is sent to the
@@ -463,10 +515,17 @@
       <p>
         Please do not upload images with sensitive documents, such as identity
         documents, medical records or financial statements, unless you really
-        need to. Students may use ScanHue. If you are under the age where you
-        can consent to data processing in your country, please use it with the
-        knowledge of a parent or guardian, and never upload images of other
-        people without their permission.
+        need to. Students aged 13 to 15 may use ScanHue only with the consent of
+        a parent or guardian. Children under 13 may not upload images to
+        ScanHue. Never upload images of other people without their permission.
+      </p>
+      <p>
+        Questions about LogHue go to
+        <a href="mailto:support@loghue.com">support@loghue.com</a>. Questions
+        about ScanHue go to
+        <a href="mailto:scanhue@loghue.com">scanhue@loghue.com</a>. Questions
+        about InkHue go to
+        <a href="mailto:inkhue@loghue.com">inkhue@loghue.com</a>.
       </p>
       <h2 id="canvart">CanvArt</h2>
       <p>
@@ -481,7 +540,11 @@
         the community safe. CanvArt uses only essential cookies and local
         storage, for your session and your theme, and no advertising trackers.
         Deleting your account removes your profile and artwork from the live
-        product, subject to the retention rules above.
+        product, subject to the retention rules above. CanvArt accounts are for
+        users aged 16 and over, with guardian consent for users under 18.
+        Profiles of users under 18 are private by default, and we may limit
+        public features for them. Questions about CanvArt go to
+        <a href="mailto:canvart@scybud.com">canvart@scybud.com</a>.
       </p>
       <h2 id="propdek">PropDek</h2>
       <p>
@@ -492,7 +555,9 @@
         database and storage. PropDek has no paid plan yet. You are responsible
         for having the right to store your clients data in PropDek and for
         telling your clients how their data is used. Keep your own copies of
-        important records.
+        important records. PropDek is for users aged 18 and over. Questions
+        about PropDek go to
+        <a href="mailto:support@scybud.com">support@scybud.com</a>.
       </p>
       <h2 id="trytasty">TryTasty</h2>
       <p>
@@ -504,6 +569,8 @@
         Vercel for hosting, Formspree for form submissions, Brevo for emails and
         Cloudinary for images. Some TryTasty pages can also still be reached
         through a GitHub Pages address, as described in the general section.
+        Questions about TryTasty go to
+        <a href="mailto:trytasty@scybud.com">trytasty@scybud.com</a>.
       </p>
       <h2 id="zefeed">ZeFeed</h2>
       <p>
@@ -512,6 +579,10 @@
         Cookies and local storage are used for Google Analytics and to limit how
         often promotions for other Scybud products are shown, only after you
         accept in the banner. Rejecting does not stop ZeFeed from working.
+        ZeFeed is not directed at children, and users under 16 should use it
+        only with parent or guardian supervision. We may filter, label or remove
+        linked content that is not suitable for younger users. Questions about
+        ZeFeed go to <a href="mailto:zefeed@scybud.com">zefeed@scybud.com</a>.
       </p>
       <h2 id="dakat">DakAt</h2>
       <p>
@@ -522,6 +593,8 @@
         and sends your message and, if you add it, your email address, so we can
         reply. The extension stores listed in the Chrome Web Store and Microsoft
         Edge store process install and update data under their own policies.
+        Questions about DakAt go to
+        <a href="mailto:dakat@scybud.com">dakat@scybud.com</a>.
       </p>
       <h2 id="scysearch">ScySearch</h2>
       <p>
@@ -529,7 +602,11 @@
         ScySearch has indexed in its database, which is stored with Supabase,
         and ScySearch does not store search logs of what you searched for.
         Results link to Scybud pages and outside results, and those sites have
-        their own privacy policies.
+        their own privacy policies. ScySearch is not directed at children, and
+        users under 16 should use it only with parent or guardian supervision.
+        We may filter, label or remove indexed pages that are not suitable for
+        younger users. Questions about ScySearch go to
+        <a href="mailto:scysearch@scybud.com">scysearch@scybud.com</a>.
       </p>
       <h2 id="learn">ScyLearn, Scybud UI and small tools</h2>
       <p>
@@ -542,7 +619,9 @@
         our social profiles, and the platforms it links to, such as TikTok, X,
         Instagram and YouTube, process data under their own privacy policies
         when you visit them. Links to outside sites such as GitHub also take you
-        to services with their own privacy policies.
+        to services with their own privacy policies. Questions about ScyLearn go
+        to <a href="mailto:learn@scybud.com">learn@scybud.com</a>. Questions
+        about Scybud UI go to <a href="mailto:ui@scybud.com">ui@scybud.com</a>.
       </p>
       <h2>Promotions for our own products</h2>
       <p>
@@ -558,7 +637,12 @@
         cookies to serve ads based on your visits to this and other websites.
         You can opt out of personalised advertising in your Google ad settings.
         Ads only run with the consent choices offered on that site, and you can
-        change those choices through the cookie settings on that site.
+        change those choices through the cookie settings on that site. A user
+        under 16 cannot give advertising consent alone in our products, a parent
+        or guardian must give or authorise it, and we do not show personalised
+        advertising to a user we know is under 18, and ad requests for a known
+        child or teenager are signalled to Google for child or teen age
+        treatment.
       </p>
       <h2>Changes to this policy</h2>
       <p>
