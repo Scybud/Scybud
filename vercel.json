@@ -1,63 +1,88 @@
 {
-  "cleanUrls": true,
-  "redirects": [
-    {
-      "source": "/about",
-      "destination": "/#idea",
-      "permanent": true
-    },
-    {
-      "source": "/about.html",
-      "destination": "/#idea",
-      "permanent": true
-    },
-    {
-      "source": "/contact",
-      "destination": "/#contact",
-      "permanent": true
-    },
-    {
-      "source": "/contact.html",
-      "destination": "/#contact",
-      "permanent": true
-    }
-  ],
-  "headers": [
-    {
-      "source": "/experiment",
-      "headers": [
+    "cleanUrls": true,
+    "headers": [
         {
-          "key": "X-Robots-Tag",
-          "value": "noindex, follow"
-        }
-      ]
-    },
-    {
-      "source": "/experiment/:path*",
-      "headers": [
+            "headers": [
+                {
+                    "key": "X-Robots-Tag",
+                    "value": "noindex, follow"
+                }
+            ],
+            "source": "/experiment"
+        },
         {
-          "key": "X-Robots-Tag",
-          "value": "noindex, follow"
-        }
-      ]
-    },
-    {
-      "source": "/legacy",
-      "headers": [
+            "headers": [
+                {
+                    "key": "X-Robots-Tag",
+                    "value": "noindex, follow"
+                }
+            ],
+            "source": "/experiment/:path*"
+        },
         {
-          "key": "X-Robots-Tag",
-          "value": "noindex, follow"
-        }
-      ]
-    },
-    {
-      "source": "/legacy/:path*",
-      "headers": [
+            "headers": [
+                {
+                    "key": "X-Robots-Tag",
+                    "value": "noindex, follow"
+                }
+            ],
+            "source": "/legacy"
+        },
         {
-          "key": "X-Robots-Tag",
-          "value": "noindex, follow"
+            "headers": [
+                {
+                    "key": "X-Robots-Tag",
+                    "value": "noindex, follow"
+                }
+            ],
+            "source": "/legacy/:path*"
         }
-      ]
-    }
-  ]
+    ],
+    "redirects": [
+        {
+            "destination": "/about",
+            "permanent": true,
+            "source": "/about.html"
+        },
+        {
+            "destination": "/#contact",
+            "permanent": true,
+            "source": "/contact"
+        },
+        {
+            "destination": "/#contact",
+            "permanent": true,
+            "source": "/contact.html"
+        },
+        {
+            "destination": "/legal/privacy",
+            "permanent": true,
+            "source": "/privacy"
+        },
+        {
+            "destination": "/legal/privacy",
+            "permanent": true,
+            "source": "/privacy.html"
+        },
+        {
+            "destination": "/legal/terms",
+            "permanent": true,
+            "source": "/terms"
+        },
+        {
+            "destination": "/legal/terms",
+            "permanent": true,
+            "source": "/terms.html"
+        },
+        {
+            "destination": "/legal/imprint",
+            "permanent": true,
+            "source": "/imprint"
+        },
+        {
+            "destination": "/legal/imprint",
+            "permanent": true,
+            "source": "/imprint.html"
+        }
+    ]
 }
