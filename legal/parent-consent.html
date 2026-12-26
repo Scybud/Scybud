@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#0a0a0b" />
+    <title>Parent or guardian consent | Scybud</title>
+    <link rel="stylesheet" href="https://ui.scybud.com/css/variables.css" />
+    <link rel="stylesheet" href="https://ui.scybud.com/css/typography.css" />
+    <style>
+      /* Page layout only. Colours, spacing, radius and type come from Scybud UI. */
+      :root {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg-primary);
+        line-height: 1.65;
+      }
+      header {
+        position: sticky;
+        top: var(--space-md);
+        z-index: 10;
+        padding: 0 var(--space-md);
+      }
+      .nav {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: var(--space-sm) var(--space-lg);
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        flex-wrap: wrap;
+        background: var(--header-bg);
+        backdrop-filter: var(--filter);
+        border: 1px solid var(--border-primary);
+        border-radius: var(--radius-lg);
+      }
+      .logo {
+        color: var(--text-primary);
+        font-weight: var(--font-bold);
+        font-size: var(--text-xl);
+        margin-right: auto;
+        text-decoration: none;
+      }
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 56px 20px 72px;
+      }
+      h1 {
+        margin: 0 0 var(--space-lg);
+      }
+      p {
+        margin: 0 0 var(--space-md);
+      }
+      .card {
+        background: var(--card-bg);
+        border: 1px solid var(--border-primary);
+        border-radius: var(--radius-lg);
+        padding: 28px;
+        margin-top: 28px;
+      }
+      label {
+        display: flex;
+        gap: var(--space-sm);
+        align-items: flex-start;
+        margin: 0 0 var(--space-lg);
+        color: var(--text-primary);
+      }
+      input[type="checkbox"] {
+        margin-top: 5px;
+        accent-color: var(--primary);
+      }
+      .actions {
+        display: flex;
+        gap: var(--space-sm);
+        flex-wrap: wrap;
+      }
+      button {
+        padding: var(--space-sm) var(--space-lg);
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border-primary);
+        background: transparent;
+        color: var(--text-primary);
+        font: inherit;
+        font-weight: var(--font-semibold);
+        cursor: pointer;
+      }
+      button:hover {
+        background: var(--hover-bg);
+      }
+      button.primary {
+        background: var(--primary);
+        border-color: var(--primary);
+        color: var(--on-primary);
+      }
+      button.primary:hover {
+        background: var(--primary-light);
+      }
+      #result {
+        margin: var(--space-lg) 0 0;
+        color: var(--muted);
+      }
+      footer {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--space-md);
+        flex-wrap: wrap;
+        text-align: center;
+        padding: var(--space-lg) 20px 88px;
+        color: var(--muted);
+        font-size: 0.9rem;
+        width: 100%;
+      }
+      footer nav {
+            display: flex;
+            gap: var(--space-md);
+      }
+      footer a {
+        color: var(--muted);
+        text-decoration: none;
+      }
+      footer a:hover {
+        color: var(--text-primary);
+      }
+      @media (max-width: 640px) {
+        main {
+          padding-top: 36px;
+        }
+        .card {
+          padding: 22px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="nav">
+        <a class="logo" href="/">Scy<span>bud</span></a>
+      </div>
+    </header>
+    <main>
+      <h1>Parent or guardian consent</h1>
+      <p>
+        A young person asked to use a Scybud product. Nothing is activated
+        unless you confirm.
+      </p>
+      <p>
+        By confirming, you agree to the product terms for the young person where
+        the law requires it, and you consent to the data processing described in
+        the <a href="/legal/privacy">privacy policy</a> for this use. You can
+        withdraw consent later by contacting
+        <a href="mailto:support@scybud.com">support@scybud.com</a>.
+      </p>
+      <div class="card">
+        <label
+          ><input type="checkbox" id="guardian" /> I am the parent or guardian
+          of this young person and I agree.</label
+        >
+        <div class="actions">
+          <button class="primary" id="confirm" type="button">
+            Confirm consent
+          </button>
+          <button id="reject" type="button">Reject</button>
+        </div>
+        <p id="result" role="status"></p>
+      </div>
+    </main>
+    <footer>
+      <nav>
+        <a href="/legal/privacy">Privacy</a>
+        <a href="/legal/terms">Terms</a>
+        <a href="/legal/imprint">Imprint</a>
+      </nav>
+    </footer>
+    <script>
+      // Set this to the deployed edge function URL.
+      var ENDPOINT =
+        "https://bujgkxwnskdewpaxmupa.supabase.co/functions/v1/age-consent";
+      var token = new URLSearchParams(location.search).get("token");
+      var result = document.getElementById("result");
+
+      function send(decision) {
+        result.textContent = "Saving...";
+        fetch(ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "confirm",
+            token: token,
+            decision: decision,
+            guardianConfirmed: document.getElementById("guardian").checked,
+          }),
+        })
+          .then(function (res) {
+            return res.json();
+          })
+          .then(function (data) {
+            result.textContent =
+              data.error ||
+              (data.status === "confirmed"
+                ? "Consent confirmed. The young person can continue in the product."
+                : "Rejected. Nothing was activated.");
+          })
+          .catch(function () {
+            result.textContent = "Something went wrong. Try again.";
+          });
+      }
+
+      document.getElementById("confirm").addEventListener("click", function () {
+        send("confirmed");
+      });
+      document.getElementById("reject").addEventListener("click", function () {
+        send("rejected");
+      });
+      if (!token) result.textContent = "This link is missing its token.";
+    </script>
+  </body>
+</html>
