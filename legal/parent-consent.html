@@ -1,107 +1,601 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<meta name="theme-color" content="#0a0a0b">
-<title>Parent or guardian consent | Scybud</title>
-<link rel="stylesheet" href="https://ui.scybud.com/css/variables.css">
-<link rel="stylesheet" href="https://ui.scybud.com/css/typography.css">
-<style>
-/* Page layout only. Colours, spacing, radius and type come from Scybud UI. */
-:root{color-scheme:dark}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg-primary);line-height:1.65}
-header{position:sticky;top:var(--space-md);z-index:10;padding:0 var(--space-md)}
-.nav{max-width:1080px;margin:0 auto;padding:var(--space-sm) var(--space-lg);display:flex;align-items:center;gap:28px;flex-wrap:wrap;background:var(--header-bg);backdrop-filter:var(--filter);border:1px solid var(--border-primary);border-radius:var(--radius-lg)}
-.logo{color:var(--text-primary);font-weight:var(--font-bold);font-size:var(--text-xl);margin-right:auto;text-decoration:none}
-main{max-width:760px;margin:0 auto;padding:56px 20px 72px}
-h1{margin:0 0 var(--space-lg)}
-p{margin:0 0 var(--space-md)}
-.card{background:var(--card-bg);border:1px solid var(--border-primary);border-radius:var(--radius-lg);padding:28px;margin-top:28px}
-label{display:flex;gap:var(--space-sm);align-items:flex-start;margin:0 0 var(--space-lg);color:var(--text-primary)}
-input[type="checkbox"]{margin-top:5px;accent-color:var(--primary)}
-.actions{display:flex;gap:var(--space-sm);flex-wrap:wrap}
-button{padding:var(--space-sm) var(--space-lg);border-radius:var(--radius-md);border:1px solid var(--border-primary);background:transparent;color:var(--text-primary);font:inherit;font-weight:var(--font-semibold);cursor:pointer}
-button:hover{background:var(--hover-bg)}
-button.primary{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
-button.primary:hover{background:var(--primary-light)}
-#result{margin:var(--space-lg) 0 0;color:var(--muted)}
-footer{display:flex;align-items:center;justify-content:center;gap:var(--space-md);flex-wrap:wrap;text-align:center;padding:var(--space-lg) 20px 88px;color:var(--muted);font-size:0.9rem}
-footer a{color:var(--muted);text-decoration:none}
-footer a:hover{color:var(--text-primary)}
-@media(max-width:640px){main{padding-top:36px}.card{padding:22px}}
-</style>
-</head>
-<body>
-<header>
-<div class="nav">
-<a class="logo" href="/">Scybud</a>
-</div>
-</header>
-<main>
-<h1>Parent or guardian consent</h1>
-<p>A young person asked to use a Scybud product. Nothing is activated unless you confirm.</p>
-<p id="details"></p>
-<p>By confirming, you agree to the product terms for the young person where the law requires it, and you consent to the data processing described in the <a href="/legal/privacy">privacy policy</a> for this use. You can withdraw consent later by contacting <a href="mailto:support@scybud.com">support@scybud.com</a>.</p>
-<div class="card">
-<label><input type="checkbox" id="guardian"> I am the parent or guardian of this young person and I agree.</label>
-<div class="actions">
-<button class="primary" id="confirm" type="button">Confirm consent</button>
-<button id="reject" type="button">Reject</button>
-</div>
-<p id="result" role="status"></p>
-</div>
-</main>
-<footer>
-<nav>
-<a href="/legal/privacy">Privacy</a>
-<a href="/legal/terms">Terms</a>
-<a href="/legal/imprint">Imprint</a>
-</nav>
-</footer>
-<script>
-  // Set this to the deployed edge function URL.
-  var ENDPOINT = "https://bujgkxwnskdewpaxmupa.supabase.co/functions/v1/age-consent";
-  var token = new URLSearchParams(location.search).get("token");
-  var result = document.getElementById("result");
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#0a0a0b" />
+    <title>Parent or guardian consent | Scybud</title>
+    <link rel="stylesheet" href="https://ui.scybud.com/css/variables.css" />
+    <link rel="stylesheet" href="https://ui.scybud.com/css/typography.css" />
+    <style>
+      /* Page layout only. Colours, spacing, radius and type come from Scybud UI. */
+      :root {
+        color-scheme: dark;
+        --success: #27a644;
+        --danger: #e5484d;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg-primary);
+        line-height: 1.65;
+      }
+      header {
+        position: sticky;
+        top: var(--space-md);
+        z-index: 10;
+        padding: 0 var(--space-md);
+      }
+      .nav {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: var(--space-sm) var(--space-lg);
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        flex-wrap: wrap;
+        background: var(--header-bg);
+        backdrop-filter: var(--filter);
+        border: 1px solid var(--border-primary);
+        border-radius: var(--radius-lg);
+      }
+      .logo {
+        color: var(--text-primary);
+        font-weight: var(--font-bold);
+        font-size: var(--text-xl);
+        margin-right: auto;
+        text-decoration: none;
+      }
+      main {
+        max-width: 640px;
+        margin: 0 auto;
+        padding: 56px 20px 72px;
+      }
+      h1 {
+        margin: 0 0 var(--space-md);
+        letter-spacing: -0.02em;
+      }
+      p {
+        margin: 0 0 var(--space-md);
+      }
+      .card {
+        background: var(--card-bg);
+        border: 1px solid var(--border-primary);
+        border-radius: var(--radius-lg);
+        padding: 28px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .spinner {
+        width: 28px;
+        height: 28px;
+        margin: 0 auto var(--space-md);
+        border: 3px solid var(--border-primary);
+        border-top-color: var(--primary);
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .spinner {
+          animation: none;
+        }
+      }
+      .center {
+        text-align: center;
+      }
+      .icon {
+        width: 64px;
+        height: 64px;
+        margin: 0 auto var(--space-lg);
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+      }
+      .icon svg {
+        width: 32px;
+        height: 32px;
+      }
+      .icon.success {
+        background: rgb(39 166 68 / 0.15);
+        color: var(--success);
+      }
+      .icon.neutral {
+        background: var(--hover-bg);
+        color: var(--muted);
+      }
+      .icon.danger {
+        background: rgb(229 72 77 / 0.12);
+        color: var(--danger);
+      }
+      .details {
+        margin: 0 0 var(--space-lg);
+        border: 1px solid var(--border-primary);
+        border-radius: var(--radius-md);
+        overflow: hidden;
+      }
+      .details div {
+        display: flex;
+        justify-content: space-between;
+        gap: var(--space-lg);
+        padding: var(--space-sm) var(--space-md);
+      }
+      .details div + div {
+        border-top: 1px solid var(--border-primary);
+      }
+      .details dt {
+        color: var(--muted);
+      }
+      .details dd {
+        margin: 0;
+        color: var(--text-primary);
+        font-weight: var(--font-semibold);
+        text-align: right;
+        word-break: break-all;
+      }
+      label {
+        display: flex;
+        gap: var(--space-sm);
+        align-items: flex-start;
+        margin: 0 0 var(--space-lg);
+        color: var(--text-primary);
+        cursor: pointer;
+      }
+      input[type="checkbox"] {
+        margin-top: 5px;
+        width: 18px;
+        height: 18px;
+        accent-color: var(--primary);
+      }
+      .actions {
+        display: flex;
+        gap: var(--space-sm);
+        flex-wrap: wrap;
+      }
+      button {
+        flex: 1;
+        min-width: 160px;
+        padding: var(--space-sm) var(--space-lg);
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border-primary);
+        background: transparent;
+        color: var(--text-primary);
+        font: inherit;
+        font-weight: var(--font-semibold);
+        cursor: pointer;
+      }
+      button:hover:not(:disabled) {
+        background: var(--hover-bg);
+      }
+      button.primary {
+        background: var(--primary);
+        border-color: var(--primary);
+        color: var(--on-primary);
+      }
+      button.primary:hover:not(:disabled) {
+        background: var(--primary-light);
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+      button:focus-visible,
+      input:focus-visible {
+        outline: 2px solid var(--primary);
+        outline-offset: 2px;
+      }
+      .error {
+        margin: var(--space-md) 0 0;
+        color: var(--danger);
+      }
+      .next {
+        margin: var(--space-lg) 0 0;
+        padding: var(--space-md);
+        border: 1px solid var(--border-primary);
+        border-radius: var(--radius-md);
+        text-align: left;
+      }
+      .next strong {
+        color: var(--text-primary);
+      }
+      .next p:last-child {
+        margin-bottom: 0;
+      }
+      footer {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--space-md);
+        flex-wrap: wrap;
+        text-align: center;
+        padding: var(--space-lg) 20px 88px;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+      footer a {
+        color: var(--muted);
+        text-decoration: none;
+      }
+      footer a:hover {
+        color: var(--text-primary);
+      }
+      @media (max-width: 640px) {
+        main {
+          padding-top: 36px;
+        }
+        .card {
+          padding: 22px;
+        }
+        button {
+          min-width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="nav">
+        <a class="logo" href="/">Scybud</a>
+      </div>
+    </header>
+    <main>
+      <!-- Loading: nothing else shows until the link is checked -->
+      <section id="stateLoading" class="card center" aria-live="polite">
+        <div class="spinner" aria-hidden="true"></div>
+        <p>Checking this link...</p>
+      </section>
 
-  function send(decision) {
-    result.textContent = "Saving...";
-    fetch(ENDPOINT, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        action: "confirm",
-        token: token,
-        decision: decision,
-        guardianConfirmed: document.getElementById("guardian").checked
-      })
-    }).then(function (res) { return res.json(); }).then(function (data) {
-      result.textContent = data.error || (data.status === "confirmed"
-        ? "Consent confirmed. The young person can continue in the product."
-        : "Rejected. Nothing was activated.");
-    }).catch(function () { result.textContent = "Something went wrong. Try again."; });
-  }
+      <!-- Decision: only for a valid pending link -->
+      <section id="stateDecision" hidden>
+        <h1>Parent or guardian consent</h1>
+        <p>
+          A young person asked to use a Scybud product. Nothing is activated
+          unless you confirm.
+        </p>
+        <div class="card">
+          <dl class="details">
+            <div>
+              <dt>Product</dt>
+              <dd id="detailProduct"></dd>
+            </div>
+            <div>
+              <dt>Request</dt>
+              <dd id="detailPurpose"></dd>
+            </div>
+            <div>
+              <dt>Account email</dt>
+              <dd id="detailEmail"></dd>
+            </div>
+            <div>
+              <dt>Link valid until</dt>
+              <dd id="detailExpiry"></dd>
+            </div>
+          </dl>
+          <p>
+            By confirming, you agree to the product terms for the young person
+            where the law requires it, and you consent to the data processing
+            described in the <a href="/legal/privacy">privacy policy</a> for
+            this use. You can withdraw consent later by contacting
+            <a href="mailto:support@scybud.com">support@scybud.com</a>.
+          </p>
+          <label
+            ><input type="checkbox" id="guardian" /> I am the parent or guardian
+            of this young person and I agree.</label
+          >
+          <div class="actions">
+            <button class="primary" id="confirm" type="button" disabled>
+              Confirm consent
+            </button>
+            <button id="reject" type="button">Reject</button>
+          </div>
+          <p class="error" id="decisionError" role="alert" hidden></p>
+        </div>
+      </section>
 
-  document.getElementById("confirm").addEventListener("click", function () { send("confirmed"); });
-  document.getElementById("reject").addEventListener("click", function () { send("rejected"); });
-  if (!token) {
-    result.textContent = "This link is missing its token.";
-  } else {
-    fetch(ENDPOINT, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action: "details", token: token })
-    }).then(function (res) { return res.json(); }).then(function (data) {
-      if (data.error) { result.textContent = data.error; return; }
-      document.getElementById("details").textContent =
-        "Product: " + data.product + ". Request: " + data.purpose +
-        ". Account email: " + data.subject_email + ".";
-      if (data.status !== "pending") result.textContent = "This link was already used.";
-    }).catch(function () {});
-  }
-</script>
-</body>
+      <!-- Confirmed -->
+      <section id="stateConfirmed" class="card center" hidden>
+        <div class="icon success" aria-hidden="true">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M20 6 9 17l-5-5" />
+          </svg>
+        </div>
+        <h1>Consent confirmed</h1>
+        <p id="confirmedText"></p>
+        <div class="next">
+          <p><strong>What happens next</strong></p>
+          <p>1. Tell the young person you confirmed.</p>
+          <p>
+            2. They go back to the product and continue where they stopped. If
+            the page still says waiting, they tap the button again or reload.
+          </p>
+          <p>3. You can close this page. Nothing else is needed from you.</p>
+        </div>
+        <p style="margin-top: var(--space-lg)">
+          Changed your mind later? Email
+          <a href="mailto:support@scybud.com">support@scybud.com</a> to withdraw
+          consent.
+        </p>
+      </section>
+
+      <!-- Rejected -->
+      <section id="stateRejected" class="card center" hidden>
+        <div class="icon neutral" aria-hidden="true">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+          >
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </div>
+        <h1>Request rejected</h1>
+        <p>Nothing was activated and no account was created.</p>
+        <div class="next">
+          <p><strong>What happens next</strong></p>
+          <p>
+            The young person cannot continue with this request. If this was a
+            mistake, they can start again in the product and a new link will be
+            sent to you.
+          </p>
+          <p>You can close this page.</p>
+        </div>
+      </section>
+
+      <!-- Invalid, expired or already used link -->
+      <section id="stateInvalid" class="card center" hidden>
+        <div class="icon danger" aria-hidden="true">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M12 9v4M12 17h.01" />
+            <path
+              d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"
+            />
+          </svg>
+        </div>
+        <h1 id="invalidTitle">This link does not work</h1>
+        <p id="invalidText"></p>
+        <div class="next">
+          <p><strong>What to do</strong></p>
+          <p>
+            Ask the young person to start again in the product. A new
+            confirmation link will be sent to your email.
+          </p>
+          <p>
+            If you did not expect this email, you can ignore it. Nothing was
+            activated.
+          </p>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <nav>
+        <a href="/legal/privacy">Privacy</a>
+        <a href="/legal/terms">Terms</a>
+        <a href="/legal/imprint">Imprint</a>
+      </nav>
+    </footer>
+    <script>
+      var ENDPOINT =
+        "https://bujgkxwnskdewpaxmupa.supabase.co/functions/v1/age-consent";
+      var token = new URLSearchParams(location.search).get("token");
+
+      var PRODUCTS = {
+        loghue: "LogHue",
+        inkhue: "InkHue",
+        scanhue: "ScanHue",
+        canvart: "CanvArt",
+        scybud: "Scybud",
+        zefeed: "ZeFeed",
+        scysearch: "ScySearch",
+        trytasty: "TryTasty",
+        dakat: "DakAt",
+      };
+      var PURPOSES = {
+        account: "Create an account",
+        access: "Use the product",
+        analytics: "Analytics cookies",
+        ads: "Advertising",
+        form: "Send a form",
+        marketing: "Newsletter and marketing",
+        waitlist: "Join the waitlist",
+        upload: "Upload a document",
+        chatbot: "Use the chatbot",
+        canvart: "Create a CanvArt account",
+        paid: "Paid plan",
+      };
+
+      var states = [
+        "stateLoading",
+        "stateDecision",
+        "stateConfirmed",
+        "stateRejected",
+        "stateInvalid",
+      ];
+      var details = null;
+
+      // One state at a time, everything else hidden.
+      function show(id) {
+        states.forEach(function (s) {
+          document.getElementById(s).hidden = s !== id;
+        });
+        var heading = document.querySelector("#" + id + " h1");
+        if (heading) {
+          heading.setAttribute("tabindex", "-1");
+          heading.focus();
+        }
+      }
+
+      function showInvalid(title, text) {
+        document.getElementById("invalidTitle").textContent = title;
+        document.getElementById("invalidText").textContent = text;
+        show("stateInvalid");
+      }
+
+      function post(body) {
+        return fetch(ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+        }).then(function (res) {
+          return res.json();
+        });
+      }
+
+      function productName() {
+        return details
+          ? PRODUCTS[details.product] || details.product
+          : "the product";
+      }
+
+      function showConfirmed() {
+        document.getElementById("confirmedText").textContent =
+          "Your consent for " +
+          productName() +
+          " is saved. The young person can continue now.";
+        show("stateConfirmed");
+      }
+
+      function send(decision) {
+        var confirmBtn = document.getElementById("confirm");
+        var rejectBtn = document.getElementById("reject");
+        var error = document.getElementById("decisionError");
+        error.hidden = true;
+        confirmBtn.disabled = true;
+        rejectBtn.disabled = true;
+        confirmBtn.textContent =
+          decision === "confirmed" ? "Saving..." : "Confirm consent";
+        rejectBtn.textContent =
+          decision === "rejected" ? "Saving..." : "Reject";
+
+        post({
+          action: "confirm",
+          token: token,
+          decision: decision,
+          guardianConfirmed: document.getElementById("guardian").checked,
+        })
+          .then(function (data) {
+            if (data.error) {
+              if (data.error.indexOf("already used") !== -1) {
+                showInvalid(
+                  "This link was already used",
+                  "A decision was already saved for this request, so this link cannot be used again.",
+                );
+              } else if (data.error.indexOf("expired") !== -1) {
+                showInvalid(
+                  "This link expired",
+                  "Confirmation links are valid for 7 days. This one is no longer valid.",
+                );
+              } else {
+                throw new Error(data.error);
+              }
+              return;
+            }
+            if (data.status === "confirmed") showConfirmed();
+            else show("stateRejected");
+          })
+          .catch(function () {
+            // Nothing was saved, keep the decision open for a retry.
+            confirmBtn.disabled = !document.getElementById("guardian").checked;
+            rejectBtn.disabled = false;
+            confirmBtn.textContent = "Confirm consent";
+            rejectBtn.textContent = "Reject";
+            error.textContent =
+              "Your decision was not saved. Check your connection and try again.";
+            error.hidden = false;
+          });
+      }
+
+      document
+        .getElementById("guardian")
+        .addEventListener("change", function (e) {
+          document.getElementById("confirm").disabled = !e.target.checked;
+        });
+      document.getElementById("confirm").addEventListener("click", function () {
+        send("confirmed");
+      });
+      document.getElementById("reject").addEventListener("click", function () {
+        send("rejected");
+      });
+
+      if (!token) {
+        showInvalid(
+          "This link is incomplete",
+          "The link is missing its code. Open the full link from the email, or ask for a new one.",
+        );
+      } else {
+        post({ action: "details", token: token })
+          .then(function (data) {
+            if (data.error) {
+              showInvalid(
+                "This link does not work",
+                "We could not find this request. The link may be wrong or too old.",
+              );
+              return;
+            }
+            details = data;
+            if (data.status === "confirmed") {
+              showConfirmed();
+              return;
+            }
+            if (data.status === "rejected") {
+              show("stateRejected");
+              return;
+            }
+            if (
+              data.status !== "pending" ||
+              new Date(data.expires_at) < new Date()
+            ) {
+              showInvalid(
+                "This link expired",
+                "Confirmation links are valid for 7 days. This one is no longer valid.",
+              );
+              return;
+            }
+            document.getElementById("detailProduct").textContent =
+              productName();
+            document.getElementById("detailPurpose").textContent =
+              PURPOSES[data.purpose] || data.purpose;
+            document.getElementById("detailEmail").textContent =
+              data.subject_email;
+            document.getElementById("detailExpiry").textContent = new Date(
+              data.expires_at,
+            ).toLocaleDateString("en-GB", {
+              day: "numeric",
+              month: "long",
+              year: "numeric",
+            });
+            show("stateDecision");
+          })
+          .catch(function () {
+            showInvalid(
+              "We could not check this link",
+              "Something went wrong on our side. Reload this page to try again.",
+            );
+          });
+      }
+    </script>
+  </body>
 </html>
